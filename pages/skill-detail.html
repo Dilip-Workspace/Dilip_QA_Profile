@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skill Details - Dilip Kumar Pandey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="bg-gray-50 dark:bg-slate-900 text-gray-900 dark:text-gray-100">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white dark:bg-slate-800 border-b border-gray-200 dark:border-slate-700 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="../index.html" class="text-xl font-bold text-blue-600 dark:text-blue-400">DKP</a>
+                <div class="hidden md:flex gap-6">
+                    <a href="../index.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Home</a>
+                    <a href="skills.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 font-semibold">Skills</a>
+                    <a href="projects.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Projects</a>
+                    <a href="blog.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Blog</a>
+                    <a href="contact.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <a href="skills.html" class="text-blue-600 hover:underline mb-8 inline-block">← Back to Skills</a>
+
+        <article class="bg-white dark:bg-slate-800 rounded-xl shadow-md p-8">
+            <h1 id="skill-title" class="text-4xl font-bold mb-6 text-gray-900 dark:text-white">Skill Details</h1>
+
+            <div id="skill-content" class="prose prose-sm dark:prose-invert max-w-none">
+                <!-- Content will be loaded here -->
+            </div>
+        </article>
+    </main>
+
+    <script src="../js/markdown.js"></script>
+    <script>
+        // Skill content data
+        const skills = {
+            java: {
+                title: "Java & Selenium WebDriver",
+                content: `# Java & Selenium WebDriver
+
+## Overview
+Java is the primary language for Selenium automation. Combined with Selenium WebDriver, it provides a robust platform for building test automation frameworks.
+
+## Key Concepts
+
+### 1. Selenium WebDriver Setup
+\`\`\`java
+WebDriver driver = new ChromeDriver();
+driver.get("https://example.com");
+\`\`\`
+
+### 2. Locating Elements
+- ID
+- Name
+- ClassName
+- CSS Selector
+- XPath
+- LinkText
+
+### 3. Element Interactions
+- sendKeys() - Type text
+- click() - Click elements
+- submit() - Submit forms
+- getText() - Get element text
+- getAttribute() - Get attributes
+
+## Waits
+\`\`\`java
+// Explicit wait
+WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("id")));
+
+// Implicit wait
+driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+\`\`\`
+
+## Best Practices
+- Use Page Object Model
+- Implement proper wait strategies
+- Keep locators maintainable
+- Use descriptive method names
+- Create reusable utilities
+`
+            },
+            playwright: {
+                title: "Playwright & TypeScript",
+                content: `# Playwright & TypeScript
+
+## Why Playwright?
+- Multi-browser support (Chromium, Firefox, WebKit)
+- Fast execution
+- Excellent TypeScript support
+- Built-in debugging tools
+- Network interception capabilities
+
+## Installation
+\`\`\`bash
+npm install -D @playwright/test
+npx playwright install
+\`\`\`
+
+## Basic Test Structure
+\`\`\`typescript
+import { test, expect } from '@playwright/test';
+
+test('example test', async ({ page }) => {
+    await page.goto('https://example.com');
+    await expect(page).toHaveTitle(/Example/);
+});
+\`\`\`
+
+## Key Features
+- **Selectors**: Multiple ways to select elements
+- **Actions**: Click, fill, press keyboard
+- **Assertions**: Built-in expect library
+- **Screenshots**: Visual regression testing
+- **Video Recording**: Capture test execution
+- **Network Mocking**: Intercept network requests
+
+## Page Object Model with Playwright
+\`\`\`typescript
+export class LoginPage {
+    constructor(private page: Page) {}
+    
+    async login(username: string, password: string) {
+        await this.page.fill('[id="username"]', username);
+        await this.page.fill('[id="password"]', password);
+        await this.page.click('button[type="submit"]');
+    }
+}
+\`\`\`
+`
+            },
+            oop: {
+                title: "OOP & Design Patterns",
+                content: `# Object-Oriented Programming & Design Patterns
+
+## OOP Principles
+1. **Encapsulation** - Hide internal details
+2. **Inheritance** - Reuse code through parent classes
+3. **Polymorphism** - Use common interface for different types
+4. **Abstraction** - Focus on essential features
+
+## Design Patterns for Testing
+
+### Page Object Model (POM)
+- Encapsulates page elements
+- Improves maintainability
+- Reduces code duplication
+
+### Factory Pattern
+\`\`\`java
+public class WebDriverFactory {
+    public static WebDriver createDriver(String browser) {
+        if (browser.equals("chrome")) {
+            return new ChromeDriver();
+        } else if (browser.equals("firefox")) {
+            return new FirefoxDriver();
+        }
+        return null;
+    }
+}
+\`\`\`
+
+### Singleton Pattern
+\`\`\`java
+public class DriverSingleton {
+    private static WebDriver driver;
+    
+    private DriverSingleton() {}
+    
+    public static WebDriver getDriver() {
+        if (driver == null) {
+            driver = new ChromeDriver();
+        }
+        return driver;
+    }
+}
+\`\`\`
+
+## Best Practices
+- Keep classes focused on single responsibility
+- Use inheritance for common functionality
+- Implement interfaces for flexibility
+- Write testable code
+`
+            },
+            tools: {
+                title: "DevOps & CI/CD Tools",
+                content: `# DevOps & CI/CD Tools
+
+## Jenkins
+- Automation server for CI/CD pipelines
+- Plugin ecosystem for integration
+- Pipeline as code with Jenkinsfile
+
+## Maven
+\`\`\`xml
+<dependency>
+    <groupId>org.seleniumhq.selenium</groupId>
+    <artifactId>selenium-java</artifactId>
+    <version>4.0.0</version>
+</dependency>
+\`\`\`
+
+## Git & GitHub
+- Version control system
+- Repository management
+- CI/CD integration
+
+## Azure DevOps
+- Pipeline definition
+- Test execution management
+- Artifact management
+
+## Docker
+\`\`\`dockerfile
+FROM openjdk:11
+COPY target/automation.jar app.jar
+ENTRYPOINT ["java", "-jar", "app.jar"]
+\`\`\`
+
+## Continuous Integration Workflow
+1. Code commit to repository
+2. Automated build trigger
+3. Test execution
+4. Report generation
+5. Artifact archiving
+`
+            },
+            api: {
+                title: "API & Performance Testing",
+                content: `# API & Performance Testing
+
+## Postman
+- API testing tool
+- Request collections
+- Test automation
+- Environment management
+
+## REST API Testing
+\`\`\`
+GET /api/users/1
+Content-Type: application/json
+Authorization: Bearer token123
+\`\`\`
+
+## K6 Load Testing
+\`\`\`javascript
+import http from 'k6/http';
+import { check } from 'k6';
+
+export let options = {
+    vus: 10,
+    duration: '30s',
+};
+
+export default function () {
+    let response = http.get('http://example.com');
+    check(response, {
+        'status is 200': (r) => r.status === 200,
+    });
+}
+\`\`\`
+
+## Database Testing
+- SQL query validation
+- Data integrity checks
+- Transaction testing
+
+## Performance Metrics
+- Response time
+- Throughput
+- Error rate
+- CPU/Memory usage
+`
+            },
+            db: {
+                title: "Data & Database Management",
+                content: `# Data & Database Management
+
+## Apache POI
+Excel file automation for test data:
+
+\`\`\`java
+Workbook workbook = new XSSFWorkbook();
+Sheet sheet = workbook.createSheet("TestData");
+Row row = sheet.createRow(0);
+Cell cell = row.createCell(0);
+cell.setCellValue("Test Value");
+\`\`\`
+
+## SQL for Testing
+\`\`\`sql
+SELECT * FROM users WHERE status = 'active';
+UPDATE products SET price = 99.99 WHERE id = 1;
+DELETE FROM orders WHERE created_date < '2023-01-01';
+\`\`\`
+
+## Data-Driven Testing
+- Test with multiple datasets
+- CSV file handling
+- Database connection testing
+
+## Best Practices
+- Create test data setup scripts
+- Use data factories for object creation
+- Clean up test data after execution
+- Validate data integrity
+`
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const skillId = params.get('skill') || 'java';
+
+            const skill = skills[skillId];
+            if (skill) {
+                document.getElementById('skill-title').textContent = skill.title;
+                document.getElementById('skill-content').innerHTML = MarkdownParser.parse(skill.content);
+            }
+        });
+    </script>
+</body>
+</html>

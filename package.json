@@ -1,0 +1,23 @@
+{
+  "name": "dilip-portfolio",
+  "version": "1.0.0",
+  "description": "Professional portfolio website for Test Automation Engineer",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "build": "echo 'Static site - no build needed'",
+    "serve": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "portfolio",
+    "test automation",
+    "selenium",
+    "playwright",
+    "qa"
+  ],
+  "author": "Dilip Kumar Pandey",
+  "license": "MIT",
+  "devDependencies": {
+    "tailwindcss": "^3.3.0"
+  }
+}
