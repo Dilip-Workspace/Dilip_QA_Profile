@@ -1,0 +1,22 @@
+# Robots.txt - SEO configuration file
+User-agent: *
+Allow: /
+Allow: /index.html
+Allow: /pages/
+Allow: /css/
+Allow: /js/
+Allow: /content/
+
+# Disallow private/admin areas (if any)
+Disallow: /admin/
+Disallow: /private/
+
+# Specify sitemap
+Sitemap: https://dilipkumarpandey.com/sitemap.xml
+
+# Crawl delay (in seconds)
+Crawl-delay: 1
+
+# Respect robots.txt
+User-agent: *
+Allow: /

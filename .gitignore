@@ -3,24 +3,77 @@ node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+package-lock.json
+yarn.lock
 
-# IDE
+# IDE & Editors
 .vscode/
+.vscode/settings.json
+.vscode/extensions.json
 .idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
 *.swp
 *.swo
 *~
-.DS_Store
+.vim/
 
 # Build outputs
 dist/
 build/
+*.bundle.js
+.cache/
 
-# Environment
+# Environment & Secrets
 .env
 .env.local
 .env.*.local
+.env.production.local
+.env.development.local
+.env.test.local
 
-# OS
+# OS & System Files
 Thumbs.db
 .DS_Store
+.AppleDouble
+.LSOverride
+*.pem
+*.key
+
+# Logs
+logs/
+*.log
+debug.log
+lerna-debug.log*
+
+# Testing
+coverage/
+.nyc_output/
+*.lcov
+
+# Temporary Files
+tmp/
+temp/
+*.tmp
+
+# Analytics & Sensitive Data
+GA4_ID.txt
+credentials.json
+api-keys.json
+secrets.json
+
+# Backup Files
+*.bak
+*.backup
+*~
+.#*
+
+# MacOS specific
+.DS_Store
+._*
+.localized
+
+# Windows specific
+desktop.ini
+ehthumbs.db
