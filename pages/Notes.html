@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Essential Meta Tags -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="language" content="English" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Automation notes, scripts, and resources for test automation. Free downloadable templates, best practices, and code examples for Selenium, Playwright, and modern QA frameworks." />
+    <meta name="keywords" content="Automation notes, Test scripts, QA resources, Selenium examples, Playwright templates, BDD framework, TestNG, Automation best practices" />
+    <meta name="author" content="Dilip Kumar Pandey" />
+    <link rel="canonical" href="https://dilipkumarpandey.com/pages/notes.html" />
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://dilipkumarpandey.com/pages/notes.html" />
+    <meta property="og:title" content="Automation Notes & Resources | Test Automation, Scripts, Templates" />
+    <meta property="og:description" content="Free automation notes, scripts, and templates for test automation with Selenium, Playwright, Java, TypeScript, and BDD frameworks" />
+    <meta property="og:site_name" content="Dilip Kumar Pandey Portfolio" />
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="Automation Notes & Resources" />
+    <meta property="twitter:description" content="Free automation testing notes, scripts, and templates" />
+    
+    <!-- Additional SEO -->
+    <meta name="robots" content="index, follow" />
+    
+    <title>Automation Notes & Resources | Test Scripts, Templates, Best Practices</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/style.css" />
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX', {'page_path': window.location.pathname});
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-slate-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white dark:bg-slate-800 border-b border-gray-200 dark:border-slate-700 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="../index.html" class="text-xl font-bold text-blue-600 dark:text-blue-400">DKP</a>
+                <div class="flex items-center gap-4">
+                    <div class="hidden md:flex gap-6">
+                        <a href="../index.html" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Home</a>
+                        <a href="skills.html" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Skills</a>
+                        <a href="projects.html" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Projects</a>
+                        <a href="notes.html" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-semibold border-b-2 border-blue-600">Notes</a>
+                        <a href="blog.html" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Blog</a>
+                        <a href="contact.html" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Contact</a>
+                    </div>
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-gray-100 dark:bg-slate-700 hover:bg-gray-200 dark:hover:bg-slate-600">
+                        <svg id="sun-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v2a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l-2.12-2.12a1 1 0 111.414-1.414l2.12 2.12a1 1 0 11-1.414 1.414zM2.05 6.464l2.12-2.12a1 1 0 011.414 1.414l-2.12 2.12a1 1 0 01-1.414-1.414z"></path></svg>
+                        <svg id="moon-icon" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                    </button>
+                    <button id="menu-toggle" class="md:hidden p-2 rounded-lg bg-gray-100 dark:bg-slate-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden border-t border-gray-200 dark:border-slate-700 py-2">
+                <a href="../index.html" class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600">Home</a>
+                <a href="skills.html" class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600">Skills</a>
+                <a href="projects.html" class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600">Projects</a>
+                <a href="notes.html" class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600">Notes</a>
+                <a href="blog.html" class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600">Blog</a>
+                <a href="contact.html" class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-r from-green-600 to-green-800 dark:from-green-900 dark:to-slate-900 text-white py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Notes & Resources</h1>
+            <p class="text-xl text-green-100">Free scripts, templates, and best practices for test automation</p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        
+        <!-- Overview Section -->
+        <section class="mb-16">
+            <div class="bg-white dark:bg-slate-800 rounded-xl shadow-md p-8 border-l-4 border-green-600">
+                <h2 class="text-2xl font-bold mb-4 text-gray-900 dark:text-white">📚 Welcome to Automation Knowledge Hub</h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-4">
+                    This section contains comprehensive notes, reusable scripts, code templates, and best practices accumulated from 6+ years of test automation experience. All resources are organized by category and freely available for download and sharing.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                    <div class="bg-green-50 dark:bg-green-900/20 p-4 rounded-lg">
+                        <p class="font-semibold text-green-700 dark:text-green-400">📥 Ready to Download</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Scripts & templates ready for use</p>
+                    </div>
+                    <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+                        <p class="font-semibold text-blue-700 dark:text-blue-400">📖 Well Documented</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Examples & best practices included</p>
+                    </div>
+                    <div class="bg-purple-50 dark:bg-purple-900/20 p-4 rounded-lg">
+                        <p class="font-semibold text-purple-700 dark:text-purple-400">🔄 Regularly Updated</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">New resources added frequently</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Grid -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 text-gray-900 dark:text-white">📁 Resource Categories</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Selenium Resources -->
+                <div class="bg-white dark:bg-slate-800 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+                    <div class="bg-gradient-to-r from-orange-500 to-orange-600 p-6 text-white">
+                        <h3 class="text-2xl font-bold mb-2">🔶 Selenium WebDriver</h3>
+                        <p class="text-orange-100">Java & Python automation scripts</p>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-2 text-gray-600 dark:text-gray-400 mb-6">
+                            <li class="flex items-center"><span class="mr-3">✓</span> Page Object Model (POM) examples</li>
+                            <li class="flex items-center"><span class="mr-3">✓</span> TestNG Framework setup</li>
+                            <li class="flex items-center"><span class="mr-3">✓</span> Wait strategies & utilities</li>
+                            <li class="flex items-center"><span class="mr-3">✓</span> Cross-browser testing</li>
+                        </ul>
+                        <a href="../content/automation/selenium/" class="block w-full text-center bg-orange-500 hover:bg-orange-600 text-white py-2 rounded-lg transition font-semibold">
+                            View Files
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Playwright Resources -->
+                <div class="bg-white dark:bg-slate-800 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+                    <div class="bg-gradient-to-r from-cyan-500 to-cyan-600 p-6 text-white">
+                        <h3 class="text-2xl font-bold mb-2">🎯 Playwright & TypeScript</h3>
+                        <p class="text-cyan-100">Modern UI & API testing</p>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-2 text-gray-600 dark:text-gray-400 mb-6">
+                            <li class="flex items-center"><span class="mr-3">✓</span> TypeScript configurations</li>
+                            <li class="flex items-center"><span class="mr-3">✓</span> API testing examples</li>
+                            <li class="flex items-center"><span class="mr-3">✓</span> Mobile testing strategies</li>
+                            <li class="flex items-center"><span class="mr-3">✓</span> Visual regression testing</li>
+                        </ul>
+                        <a href="../content/automation/playwright/" class="block w-full text-center bg-cyan-500 hover:bg-cyan-600 text-white py-2 rounded-lg transition font-semibold">
+                            View Files
+                        </a>
+                    </div>
+                </div>
+
+                <!-- BDD & Cucumber -->
+                <div class="bg-white dark:bg-slate-800 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+                    <div class="bg-gradient-to-r from-green-500 to-green-600 p-6 text-white">
+                        <h3 class="text-2xl font-bold mb-2">🌿 BDD & Cucumber</h3>
+                        <p class="text-green-100">Behavior-driven test scenarios</p>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-2 text-gray-600 dark:text-gray-400 mb-6">
+                            <li class="flex items-center"><span class="mr-3">✓</span> Gherkin feature files</li>
+                            <li class="flex items-center"><span class="mr-3">✓</span> Step definitions</li>
+                            <li class="flex items-center"><span class="mr-3">✓</span> BDD best practices</li>
+                            <li class="flex items-center"><span class="mr-3">✓</span> Reporter examples</li>
+                        </ul>
+                        <a href="../content/automation/bdd/" class="block w-full text-center bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg transition font-semibold">
+                            View Files
+                        </a>
+                    </div>
+                </div>
+
+                <!-- API Testing -->
+                <div class="bg-white dark:bg-slate-800 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+                    <div class="bg-gradient-to-r from-red-500 to-red-600 p-6 text-white">
+                        <h3 class="text-2xl font-bold mb-2">🌐 API Testing</h3>
+                        <p class="text-red-100">REST & GraphQL automation</p>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-2 text-gray-600 dark:text-gray-400 mb-6">
+                            <li class="flex items-center"><span class="mr-3">✓</span> RestAssured examples</li>
+                            <li class="flex items-center"><span class="mr-3">✓</span> HTTP client utilities</li>
+                            <li class="flex items-center"><span class="mr-3">✓</span> Authentication & headers</li>
+                            <li class="flex items-center"><span class="mr-3">✓</span> Response validation</li>
+                        </ul>
+                        <a href="../content/automation/api/" class="block w-full text-center bg-red-500 hover:bg-red-600 text-white py-2 rounded-lg transition font-semibold">
+                            View Files
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Database Testing -->
+                <div class="bg-white dark:bg-slate-800 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+                    <div class="bg-gradient-to-r from-purple-500 to-purple-600 p-6 text-white">
+                        <h3 class="text-2xl font-bold mb-2">🗄️ Database Testing</h3>
+                        <p class="text-purple-100">SQL & data validation</p>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-2 text-gray-600 dark:text-gray-400 mb-6">
+                            <li class="flex items-center"><span class="mr-3">✓</span> SQL queries & scripts</li>
+                            <li class="flex items-center"><span class="mr-3">✓</span> JDBC connection utilities</li>
+                            <li class="flex items-center"><span class="mr-3">✓</span> Data validation helpers</li>
+                            <li class="flex items-center"><span class="mr-3">✓</span> Database cleanup</li>
+                        </ul>
+                        <a href="../content/automation/database/" class="block w-full text-center bg-purple-500 hover:bg-purple-600 text-white py-2 rounded-lg transition font-semibold">
+                            View Files
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Utilities & Helpers -->
+                <div class="bg-white dark:bg-slate-800 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+                    <div class="bg-gradient-to-r from-indigo-500 to-indigo-600 p-6 text-white">
+                        <h3 class="text-2xl font-bold mb-2">🛠️ Utilities & Helpers</h3>
+                        <p class="text-indigo-100">Reusable code utilities</p>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-2 text-gray-600 dark:text-gray-400 mb-6">
+                            <li class="flex items-center"><span class="mr-3">✓</span> Screenshot utilities</li>
+                            <li class="flex items-center"><span class="mr-3">✓</span> Logging helpers</li>
+                            <li class="flex items-center"><span class="mr-3">✓</span> Configuration readers</li>
+                            <li class="flex items-center"><span class="mr-3">✓</span> Data generators</li>
+                        </ul>
+                        <a href="../content/automation/utilities/" class="block w-full text-center bg-indigo-500 hover:bg-indigo-600 text-white py-2 rounded-lg transition font-semibold">
+                            View Files
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Quick Links Section -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 text-gray-900 dark:text-white">🚀 Quick Start Guides</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <a href="../content/automation/README.md" class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-md hover:shadow-lg transition border-l-4 border-blue-600">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">📖 Getting Started Guide</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">How to use these resources effectively</p>
+                    <span class="text-blue-600 dark:text-blue-400 font-semibold">Read Guide →</span>
+                </a>
+
+                <a href="https://github.com" target="_blank" class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-md hover:shadow-lg transition border-l-4 border-gray-800">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">💻 GitHub Repository</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Clone complete automation projects</p>
+                    <span class="text-blue-600 dark:text-blue-400 font-semibold">Visit GitHub →</span>
+                </a>
+
+                <a href="#download-all" class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-md hover:shadow-lg transition border-l-4 border-green-600">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">📦 Download All Files</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Get complete automation notes as ZIP</p>
+                    <span class="text-blue-600 dark:text-blue-400 font-semibold">Download ZIP →</span>
+                </a>
+
+                <a href="contact.html" class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-md hover:shadow-lg transition border-l-4 border-purple-600">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">📧 Request Specific Resource</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Get help or request new content</p>
+                    <span class="text-blue-600 dark:text-blue-400 font-semibold">Contact Me →</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Google Drive Embed Section -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 text-gray-900 dark:text-white">☁️ Cloud Storage Access</h2>
+            <div class="bg-white dark:bg-slate-800 rounded-xl shadow-md p-8">
+                <p class="text-gray-600 dark:text-gray-400 mb-6">
+                    All automation resources are also shared via Google Drive for easy browsing, syncing, and collaboration. Click below to access the folder directly.
+                </p>
+                <div class="flex gap-4 flex-wrap">
+                    <a href="https://drive.google.com/file/d/1qUi8ewLGOA0SfZRkfe66mOFBtC6ObjPH/view?usp=sharing" target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition">
+                        📂 Open Google Drive Folder
+                    </a>
+                    <a href="#" class="border-2 border-blue-600 text-blue-600 dark:text-blue-400 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 dark:hover:bg-blue-900/20 transition">
+                        📋 View File Index
+                    </a>
+                </div>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
+                    Note: Replace the Google Drive folder ID with your actual folder ID for public sharing
+                </p>
+            </div>
+        </section>
+
+        <!-- Notes Preview Section -->
+        <section>
+            <h2 class="text-3xl font-bold mb-8 text-gray-900 dark:text-white">📝 Recent Notes</h2>
+            
+            <div class="space-y-4">
+                <div class="bg-white dark:bg-slate-800 rounded-xl shadow-md p-6 border-l-4 border-orange-500">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Selenium Setup Best Practices</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Complete guide to setting up Selenium with TestNG, Maven, and CI/CD pipelines</p>
+                    <div class="flex gap-4">
+                        <a href="../content/automation/selenium/README.md" class="text-orange-600 dark:text-orange-400 font-semibold hover:underline">Read →</a>
+                        <a href="../content/automation/selenium/selenium-setup.zip" class="text-orange-600 dark:text-orange-400 font-semibold hover:underline">Download Files →</a>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 rounded-xl shadow-md p-6 border-l-4 border-cyan-500">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Playwright Advanced Patterns</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Advanced patterns for Playwright including async/await patterns, fixtures, and performance testing</p>
+                    <div class="flex gap-4">
+                        <a href="../content/automation/playwright/README.md" class="text-cyan-600 dark:text-cyan-400 font-semibold hover:underline">Read →</a>
+                        <a href="../content/automation/playwright/playwright-advanced.zip" class="text-cyan-600 dark:text-cyan-400 font-semibold hover:underline">Download Files →</a>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 rounded-xl shadow-md p-6 border-l-4 border-green-500">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">BDD Framework Implementation</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Step-by-step guide to implementing BDD with Cucumber and Gherkin feature files</p>
+                    <div class="flex gap-4">
+                        <a href="../content/automation/bdd/README.md" class="text-green-600 dark:text-green-400 font-semibold hover:underline">Read →</a>
+                        <a href="../content/automation/bdd/bdd-complete.zip" class="text-green-600 dark:text-green-400 font-semibold hover:underline">Download Files →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 dark:bg-slate-950 text-gray-300 mt-24 border-t border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="../index.html" class="hover:text-blue-400">Home</a></li>
+                        <li><a href="skills.html" class="hover:text-blue-400">Skills</a></li>
+                        <li><a href="projects.html" class="hover:text-blue-400">Projects</a></li>
+                        <li><a href="blog.html" class="hover:text-blue-400">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-blue-400">Selenium</a></li>
+                        <li><a href="#" class="hover:text-blue-400">Playwright</a></li>
+                        <li><a href="#" class="hover:text-blue-400">BDD</a></li>
+                        <li><a href="#" class="hover:text-blue-400">API Testing</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Connect</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-blue-400">LinkedIn</a></li>
+                        <li><a href="#" class="hover:text-blue-400">GitHub</a></li>
+                        <li><a href="contact.html" class="hover:text-blue-400">Email</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">License</h4>
+                    <p class="text-sm">All resources are freely available for personal and professional use.</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-sm">
+                <p>&copy; 2024 Dilip Kumar Pandey. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>
