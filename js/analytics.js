@@ -12,7 +12,7 @@ function gtag() {
 
 // Set Google Analytics ID
 gtag('js', new Date());
-gtag('config', 'G-XXXXXXXXXX', {
+gtag('config', 'G-390686TPVD', {
     'page_path': window.location.pathname,
     'page_title': document.title
 });
