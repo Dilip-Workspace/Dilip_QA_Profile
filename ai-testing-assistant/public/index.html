@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101114" />
+    <meta name="description" content="AI Software Testing Assistant for practical QA guidance, test automation, and AI testing help." />
+    <title>AI Software Testing Assistant</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/styles/github-dark.min.css" id="highlight-theme" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/lib/common.min.js"></script>
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar" aria-label="Chat history">
+            <div class="sidebar-top">
+                <a class="brand" href="#" aria-label="AI Software Testing Assistant home">
+                    <span class="brand-mark" aria-hidden="true">QA</span>
+                    <span class="brand-copy"><strong>Quality Copilot</strong><small>AI Testing Assistant</small></span>
+                </a>
+                <button class="icon-button mobile-close" id="close-sidebar" aria-label="Close chat history">×</button>
+            </div>
+            <button class="new-chat-button" id="new-chat"><span aria-hidden="true">＋</span> New chat <kbd>⌘ K</kbd></button>
+            <div class="history-heading"><span>YOUR CHATS</span><button class="text-button" id="clear-all" title="Clear all saved chats">Clear all</button></div>
+            <div class="chat-list" id="chat-list" role="list"></div>
+            <div class="sidebar-bottom">
+                <div class="privacy-note"><span class="status-dot"></span><span>Private to this browser<br /><small>Chats stay on this device</small></span></div>
+                <a class="portfolio-link" href="../index.html"><span aria-hidden="true">↗</span> Dilip's portfolio</a>
+            </div>
+        </aside>
+
+        <div class="main-panel">
+            <header class="topbar">
+                <button class="icon-button menu-button" id="open-sidebar" aria-label="Open chat history">☰</button>
+                <div class="topbar-title"><span class="online-indicator"></span><span>AI Software Testing Assistant</span></div>
+                <div class="topbar-actions">
+                    <button class="icon-button" id="clear-chat" aria-label="Clear current conversation" title="Clear conversation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3" /></svg></button>
+                    <button class="icon-button theme-button" id="theme-toggle" aria-label="Switch to light theme" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg></button>
+                </div>
+            </header>
+
+            <main class="chat-stage" id="chat-stage">
+                <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+                    <div class="welcome-orb" aria-hidden="true"><span>✳</span></div>
+                    <p class="eyebrow">YOUR QUALITY ENGINEERING PARTNER</p>
+                    <h1 id="welcome-title">What are we testing<br /><span>today?</span></h1>
+                    <p class="welcome-description">Ask about test strategy, automation, debugging, or AI quality. Get practical guidance built for real-world QA.</p>
+                    <div class="suggestion-grid" aria-label="Try asking">
+                        <button class="suggestion-card" data-prompt="Create test cases for a login page with valid and invalid credentials."><span class="suggestion-icon violet">▤</span><span><strong>Generate test cases</strong><small>Login flow with edge cases</small></span><span class="suggestion-arrow">↗</span></button>
+                        <button class="suggestion-card" data-prompt="Explain how to build a maintainable Playwright test framework in TypeScript."><span class="suggestion-icon blue">⌘</span><span><strong>Build an automation plan</strong><small>Playwright framework structure</small></span><span class="suggestion-arrow">↗</span></button>
+                        <button class="suggestion-card" data-prompt="How can I evaluate hallucinations and faithfulness in an AI chatbot using DeepEval?"><span class="suggestion-icon cyan">✳</span><span><strong>Test an AI application</strong><small>Hallucinations and faithfulness</small></span><span class="suggestion-arrow">↗</span></button>
+                        <button class="suggestion-card" data-prompt="Help me debug a flaky Selenium test. What should I inspect first?"><span class="suggestion-icon amber">⌕</span><span><strong>Debug a flaky test</strong><small>Find the likely root cause</small></span><span class="suggestion-arrow">↗</span></button>
+                    </div>
+                </section>
+                <section class="messages" id="messages" aria-live="polite" aria-label="Conversation"></section>
+                <div class="scroll-anchor" id="scroll-anchor"></div>
+            </main>
+
+            <footer class="composer-area">
+                <form class="composer" id="chat-form">
+                    <label class="visually-hidden" for="message-input">Message the AI Software Testing Assistant</label>
+                    <textarea id="message-input" rows="1" maxlength="12000" placeholder="Ask anything about software testing…" autocomplete="off"></textarea>
+                    <div class="composer-bottom">
+                        <span class="composer-hint"><span class="sparkle">✦</span> Verify critical results before shipping <span class="keyboard-hint">Enter to send · Shift + Enter for newline</span></span>
+                        <button class="send-button" id="send-button" type="submit" aria-label="Send message" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7" /></svg></button>
+                    </div>
+                </form>
+                <p class="disclaimer">AI can make mistakes. Review generated test advice and code before using it.</p>
+            </footer>
+        </div>
+    </div>
+    <div class="mobile-scrim" id="mobile-scrim"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

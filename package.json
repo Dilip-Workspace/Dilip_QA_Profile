@@ -1,12 +1,15 @@
 {
   "name": "dilip-portfolio",
   "version": "1.0.0",
-  "description": "Professional portfolio website for Test Automation Engineer",
+  "description": "Professional portfolio website for AI-enabled Test Automation Engineer",
   "main": "index.html",
   "scripts": {
     "dev": "python3 -m http.server 8000",
-    "build": "echo 'Static site - no build needed'",
-    "serve": "python3 -m http.server 8000"
+    "start": "python3 -m http.server 8000",
+    "assistant": "npm --prefix ai-testing-assistant run dev",
+    "test": "npm --prefix ai-testing-assistant test",
+    "test:assistant": "npm --prefix ai-testing-assistant test",
+    "build": "echo 'Static portfolio - no build step required'"
   },
   "keywords": [
     "portfolio",
