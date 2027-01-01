@@ -254,32 +254,48 @@
 
     <script src="../js/script.js"></script>
     <script>
-        // Form submission handling
+        // Form submission handling - opens user's mail client (mailto)
         const contactForm = document.getElementById('contact-form');
         const formMessage = document.getElementById('form-message');
 
-        contactForm.addEventListener('submit', async (e) => {
+        contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
 
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const subject = document.getElementById('subject').value;
-            const message = document.getElementById('message').value;
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
 
-            // For demo purposes, show success message
-            // In production, send to backend/email service
-            formMessage.classList.remove('hidden', 'bg-red-100', 'text-red-800', 'dark:bg-red-900', 'dark:text-red-300');
-            formMessage.classList.add('bg-green-100', 'text-green-800', 'dark:bg-green-900', 'dark:text-green-300');
-            formMessage.innerHTML = '✓ Thank you for your message! I will get back to you soon.';
+            if (!name || !email || !subject || !message) {
+                showMessage('Please fill in all fields before sending.', 'error');
+                return;
+            }
 
-            // Reset form
+            const to = 'mail@dilipkumarpandey.com';
+            const mailSubject = encodeURIComponent(subject + ' — from ' + name);
+            const mailBody = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
+            const mailtoLink = `mailto:${to}?subject=${mailSubject}&body=${mailBody}`;
+
+            // Attempt to open the user's default mail client
+            window.location.href = mailtoLink;
+
+            showMessage('Opening your email client. If it does not open, please email mail@dilipkumarpandey.com directly.', 'success');
             contactForm.reset();
 
-            // Hide message after 5 seconds
-            setTimeout(() => {
-                formMessage.classList.add('hidden');
-            }, 5000);
+            // Hide message after 7 seconds
+            setTimeout(() => formMessage.classList.add('hidden'), 7000);
         });
+
+        function showMessage(text, type) {
+            formMessage.classList.remove('hidden');
+            formMessage.classList.remove('bg-red-100','text-red-800','dark:bg-red-900','dark:text-red-300','bg-green-100','text-green-800','dark:bg-green-900','dark:text-green-300');
+            if (type === 'success') {
+                formMessage.classList.add('bg-green-100','text-green-800','dark:bg-green-900','dark:text-green-300');
+            } else {
+                formMessage.classList.add('bg-red-100','text-red-800','dark:bg-red-900','dark:text-red-300');
+            }
+            formMessage.innerHTML = text;
+        }
     </script>
 </body>
 </html>
