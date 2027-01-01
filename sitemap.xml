@@ -7,6 +7,12 @@
         <priority>1.0</priority>
     </url>
     <url>
+        <loc>https://dilipkumarpandey.com/pages/about.html</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://dilipkumarpandey.com/pages/skills.html</loc>
         <lastmod>2026-02-10</lastmod>
         <changefreq>monthly</changefreq>
@@ -19,21 +25,15 @@
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://dilipkumarpandey.com/pages/blog.html</loc>
-        <lastmod>2026-02-10</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
         <loc>https://dilipkumarpandey.com/pages/contact.html</loc>
         <lastmod>2026-02-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://dilipkumarpandey.com/pages/blog-post.html</loc>
-        <lastmod>2026-02-10</lastmod>
-        <changefreq>never</changefreq>
-        <priority>0.8</priority>
+        <loc>https://dilipkumarpandey.com/pages/ai-testing.html</loc>
+        <lastmod>2027-01-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
     </url>
 </urlset>
